@@ -35,7 +35,7 @@ inputs:
   version:
     description: mcp-toolscore version to run.
     required: false
-    default: '0.1.1'
+    default: '0.1.2'
 
 outputs:
   score:
@@ -71,8 +71,9 @@ runs:
         elif [ -n "$IN_COMMAND" ]; then read -r -a cmd <<< "$IN_COMMAND"; src=(-- "${cmd[@]}")
         else echo "::error::mcp-toolscore: set one of command, url, file"; exit 2; fi
 
-        npx -y "mcp-toolscore@$IN_VERSION" --markdown "${args[@]}" "${src[@]}" > mcp-toolscore.md
-        code=$?
+        # GitHub runs this with `bash -e`, so catch the exit code or the report is never written.
+        code=0
+        npx -y "mcp-toolscore@$IN_VERSION" --markdown "${args[@]}" "${src[@]}" > mcp-toolscore.md || code=$?
         cat mcp-toolscore.md
         cat mcp-toolscore.md >> "$GITHUB_STEP_SUMMARY"
         head -1 mcp-toolscore.md | sed -nE 's/.*MCP score: ([0-9]+)\/100.*/score=\1/p' >> "$GITHUB_OUTPUT"

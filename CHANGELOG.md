@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed the GitHub Action stopping before it wrote its report and outputs when a limit failed.
+- Fixed an error when a tool definition contains text such as `<|endoftext|>`. It is now counted as plain text.
+- The GitHub Action runs `mcp-toolscore@0.1.2` by default.
+
 ## 0.1.1
 
 - Requires Node 20 or later.
