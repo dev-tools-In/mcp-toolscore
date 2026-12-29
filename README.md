@@ -1,12 +1,14 @@
 # mcp-toolscore
 
-[![CI](https://github.com/vjymisal0/mcp-toolscore/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/mcp-toolscore/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/mcp-toolscore.svg)](https://www.npmjs.com/package/mcp-toolscore)
+[![npm downloads](https://img.shields.io/npm/dm/mcp-toolscore.svg)](https://www.npmjs.com/package/mcp-toolscore)
+[![CI](https://github.com/dev-tools-In/mcp-toolscore/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-tools-In/mcp-toolscore/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Lighthouse for MCP servers.** Measure how many context tokens your tool definitions cost, lint them for the mistakes that make models pick the wrong tool, get a 0–100 score, and fail CI when a PR makes things worse.
 
 ```
-node mcp-toolscore/bin/mcp-toolscore.js -- node dist/index.js
+npx mcp-toolscore -- node dist/index.js
 ```
 
 ```
@@ -29,37 +31,24 @@ my-server 1.4.0  82/100 (B)
 
 Every MCP client loads **every tool definition into the model's context on every turn**. A bloated server costs each of your users money, eats their context window, and makes the model call the wrong tool. Nobody notices, because no one measures it. `mcp-toolscore` measures it, and gates it in CI.
 
-## Install
-
-`mcp-toolscore` is not on npm yet, so build it from source:
-
-```bash
-git clone https://github.com/vjymisal0/mcp-toolscore
-cd mcp-toolscore
-npm ci && npm run build
-cd ..
-```
-
 ## Usage
-
-Run these from the folder that contains your `mcp-toolscore` clone.
 
 ```bash
 # stdio server (anything after -- is the command that starts it)
-node mcp-toolscore/bin/mcp-toolscore.js -- node dist/index.js
-node mcp-toolscore/bin/mcp-toolscore.js -- uvx my-python-server
-node mcp-toolscore/bin/mcp-toolscore.js -- npx -y @modelcontextprotocol/server-everything
+npx mcp-toolscore -- node dist/index.js
+npx mcp-toolscore -- uvx my-python-server
+npx mcp-toolscore -- npx -y @modelcontextprotocol/server-everything
 
 # Streamable HTTP server
-node mcp-toolscore/bin/mcp-toolscore.js --url http://localhost:3000/mcp -H "Authorization: Bearer $TOKEN"
+npx mcp-toolscore --url http://localhost:3000/mcp -H "Authorization: Bearer $TOKEN"
 
 # a saved tools/list result (array, {"tools": [...]}, or a JSON-RPC response)
-node mcp-toolscore/bin/mcp-toolscore.js --file tools.json
+npx mcp-toolscore --file tools.json
 ```
 
 `mcp-toolscore` only sends `initialize`, `tools/list`, `prompts/list` and `resources/list`. It **never calls your tools**.
 
-**Zero runtime dependencies.** The build produces one bundled file.
+**Zero dependencies.** One bundled file, so `npx mcp-toolscore` starts fast in CI.
 
 ### Gates
 
@@ -82,23 +71,20 @@ Exit codes: `0` pass · `1` gate failed · `2` usage or connection error.
 
 Other flags: `--timeout <ms>` (default 30000), `--cwd <dir>`, `-H/--header "Name: value"`, `--no-color`.
 
-## GitHub Actions
+## GitHub Action
 
 ```yaml
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
 - run: npm ci && npm run build
-- uses: actions/checkout@v7
+- uses: dev-tools-In/mcp-toolscore@v0.1.1
   with:
-    repository: vjymisal0/mcp-toolscore
-    path: mcp-toolscore
-- run: npm ci && npm run build
-  working-directory: mcp-toolscore
-- shell: bash
-  run: node mcp-toolscore/bin/mcp-toolscore.js --markdown --min-score 80 --max-tokens 8000 -- node dist/index.js | tee -a "$GITHUB_STEP_SUMMARY"
+    command: node dist/index.js
+    min-score: 80
+    max-tokens: 8000
 ```
 
-The report lands in the job summary, and the step fails when a gate fails. The bundled `action.yml` needs the npm package, so it does not work yet.
+The report lands in the job summary. Outputs: `score`, `tokens`.
 
 ## Rules
 

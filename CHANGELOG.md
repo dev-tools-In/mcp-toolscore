@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1
+
+- Requires Node 20 or later.
+- Updated the bundled `cross-spawn` to 8.0.0.
+- The GitHub Action runs `mcp-toolscore@0.1.1` by default.
+- Fixed the Action's `tokens` output, which was empty for servers with one tool.
+- The repository moved to `dev-tools-In/mcp-toolscore`. Links and workflows that use the old address still work.
+- The npm package includes the changelog.
+
 ## 0.1.0
 
 - Initial release: score MCP server tool definitions 0-100, estimate the context tokens they cost, lint tool quality, and fail CI past a token or score budget. Ships a CLI, a JavaScript API and a GitHub Action.

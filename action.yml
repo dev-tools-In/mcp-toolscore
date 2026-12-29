@@ -35,7 +35,7 @@ inputs:
   version:
     description: mcp-toolscore version to run.
     required: false
-    default: '0.1.0'
+    default: '0.1.1'
 
 outputs:
   score:
@@ -76,5 +76,5 @@ runs:
         cat mcp-toolscore.md
         cat mcp-toolscore.md >> "$GITHUB_STEP_SUMMARY"
         head -1 mcp-toolscore.md | sed -nE 's/.*MCP score: ([0-9]+)\/100.*/score=\1/p' >> "$GITHUB_OUTPUT"
-        sed -nE '3s/^\*\*[0-9]+ tools · ~([0-9,]+) tokens.*/\1/p' mcp-toolscore.md | tr -d , | sed 's/^/tokens=/' >> "$GITHUB_OUTPUT"
+        sed -nE '3s/^\*\*[0-9]+ tools? · ~([0-9,]+) tokens.*/\1/p' mcp-toolscore.md | tr -d , | sed 's/^/tokens=/' >> "$GITHUB_OUTPUT"
         exit $code
