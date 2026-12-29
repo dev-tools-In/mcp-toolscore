@@ -25,3 +25,8 @@ test('toolTokens is a positive integer and grows with size', () => {
   assert.ok(Number.isInteger(s) && s > 0);
   assert.ok(b > s);
 });
+
+test('text that looks like a tokenizer control token is counted as text', () => {
+  assert.ok(countTokens('Stops at <|endoftext|> markers') > countTokens('Stops at markers'));
+  assert.ok(toolTokens({ name: 'split', description: 'Split on <|endoftext|> or <|im_start|>.' }) > 0);
+});

@@ -29,7 +29,7 @@ my-server 1.4.0  82/100 (B)
 
 ## Why
 
-Every MCP client loads **every tool definition into the model's context on every turn**. A bloated server costs each of your users money, eats their context window, and makes the model call the wrong tool. Nobody notices, because no one measures it. `mcp-toolscore` measures it, and gates it in CI.
+Many MCP clients load **every tool definition into the model's context on every turn**. A bloated server costs each of your users money, eats their context window, and makes the model call the wrong tool. Nobody notices, because no one measures it. `mcp-toolscore` measures it, and gates it in CI.
 
 ## Usage
 
@@ -77,7 +77,7 @@ Other flags: `--timeout <ms>` (default 30000), `--cwd <dir>`, `-H/--header "Name
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
 - run: npm ci && npm run build
-- uses: dev-tools-In/mcp-toolscore@v0.1.1
+- uses: dev-tools-In/mcp-toolscore@v0.1.2
   with:
     command: node dist/index.js
     min-score: 80

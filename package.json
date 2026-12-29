@@ -1,6 +1,6 @@
 {
   "name": "mcp-toolscore",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Lighthouse for MCP servers: measure the context tokens your tool definitions cost, lint tool quality, get a 0-100 score, and fail CI past a budget.",
   "author": {
     "name": "Vijay Misal",
@@ -11,7 +11,7 @@
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
   ],
-  "homepage": "https://github.com/dev-tools-In/mcp-toolscore#readme",
+  "homepage": "https://mcp-toolscore.vijaymisal.tech",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dev-tools-In/mcp-toolscore.git"

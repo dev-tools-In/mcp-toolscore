@@ -7,7 +7,8 @@ import type { ToolDef } from './types.js';
  */
 export function countTokens(text: string): number {
   if (!text) return 0;
-  return o200kCount(text);
+  // Tool text can mention control tokens such as <|endoftext|>. Count them as plain text.
+  return o200kCount(text, { disallowedSpecial: new Set() });
 }
 
 /**
