@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -97,4 +97,15 @@ test('usage errors -> exit 2', async () => {
 test('--help and --version exit 0', async () => {
   assert.match((await cli(['--help'])).out, /Usage/);
   assert.equal((await cli(['--version'])).out.trim(), VERSION);
+});
+
+test('an empty tool list fails with score 0 instead of passing with 100', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'mcp-toolscore-')), 'empty.json');
+  writeFileSync(file, '{"tools":[]}');
+  const r = await cli(['--file', file, '--no-color']);
+  assert.equal(r.code, 1);
+  assert.match(r.out, /0\/100 \(F\)/);
+  assert.match(r.out, /no-tools/);
+  const gated = await cli(['--file', file, '--fail-on', 'never', '--min-score', '1']);
+  assert.equal(gated.code, 1);
 });

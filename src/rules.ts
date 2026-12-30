@@ -21,6 +21,15 @@ export function lint(tools: ToolDef[]): Finding[] {
   const out: Finding[] = [];
   const seen = new Map<string, number>();
 
+  if (tools.length === 0) {
+    out.push({
+      rule: 'no-tools',
+      severity: 'error',
+      message: 'The server lists no tools.',
+      hint: 'Check that tools are registered before the server connects. There is nothing to score.',
+    });
+  }
+
   for (const tool of tools) {
     const name = String(tool?.name ?? '');
     seen.set(name, (seen.get(name) ?? 0) + 1);

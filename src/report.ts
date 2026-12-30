@@ -20,7 +20,8 @@ export function buildReport(input: ReportInput): Report {
     tools,
     totalTokens,
     findings,
-    ...score(findings, totalTokens),
+    // Nothing was checked, so an empty list must not earn a good score.
+    ...(tools.length ? score(findings, totalTokens) : { score: 0, grade: 'F' as const }),
     counts: input.counts ?? {},
   };
 }

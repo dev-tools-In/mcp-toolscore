@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- A server or file with no tools now fails with the new `no-tools` error and scores 0. It used to score 100, so a broken server could pass CI.
+- The GitHub Action runs `mcp-toolscore@0.2.0` by default.
+
 ## 0.1.2
 
 - Fixed the GitHub Action stopping before it wrote its report and outputs when a limit failed.
