@@ -126,3 +126,8 @@ test('weird-schemas do not throw', () => {
   ];
   assert.doesNotThrow(() => lint(weird));
 });
+
+test('no-tools: an empty list is an error', () => {
+  const [f, ...rest] = lint([]);
+  assert.deepEqual([f!.rule, f!.severity, rest.length], ['no-tools', 'error', 0]);
+});

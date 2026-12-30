@@ -77,7 +77,7 @@ Other flags: `--timeout <ms>` (default 30000), `--cwd <dir>`, `-H/--header "Name
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
 - run: npm ci && npm run build
-- uses: dev-tools-In/mcp-toolscore@v0.1.2
+- uses: dev-tools-In/mcp-toolscore@v0.2.0
   with:
     command: node dist/index.js
     min-score: 80
@@ -90,6 +90,7 @@ The report lands in the job summary. Outputs: `score`, `tokens`.
 
 | Rule | Severity | Checks |
 |---|---|---|
+| `no-tools` | error | the server lists no tools |
 | `missing-description` | error | tool has no description |
 | `invalid-schema` | error | `inputSchema` missing, root not `"type": "object"`, or `required` names an unknown property |
 | `duplicate-name` | error | two tools share a name |
@@ -104,7 +105,7 @@ The report lands in the job summary. Outputs: `score`, `tokens`.
 
 ## Score
 
-Start at 100. Each error −10, warning −3, info −1. Above 5,000 total tokens, −1 per 500 tokens (max −30). Grades: **A** ≥ 90, **B** ≥ 75, **C** ≥ 50, **F** below.
+Start at 100. Each error −10, warning −3, info −1. Above 5,000 total tokens, −1 per 500 tokens (max −30). Grades: **A** ≥ 90, **B** ≥ 75, **C** ≥ 50, **F** below. A list with no tools scores 0.
 
 Token counts use the `o200k_base` tokenizer (bundled from `gpt-tokenizer`). Claude's tokenizer is not public, so treat numbers as close estimates, good for comparing PRs.
 
